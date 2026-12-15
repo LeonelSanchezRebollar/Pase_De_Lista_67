@@ -1,0 +1,14 @@
+[
+    {
+        "estudiante_id": 1,
+        "semestre": "3",
+        "grupo": "304",
+        "turno": "Vespertino",
+        "materia": "Sin horario asignado",
+        "numero_lista": 1,
+        "nombre": "Leonel Sanchez  Rebollar",
+        "fecha": "2026-12-10",
+        "hora_registro": "05:10:51",
+        "estado": "Presente"
+    }
+]

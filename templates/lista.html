@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Grupo {{ grupo }} — Horario y Lista</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/botones.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vistas_publicas.css') }}">
+</head>
+<body>
+    <div class="hero-degradado">
+        <h1>Grupo {{ grupo }} — {{ semestre }}° Semestre</h1>
+        <p>Turno {{ config_grupo.turno }} | Consulta el horario semanal del grupo y el historial de asistencia.</p>
+        <div style="margin-top: 16px;">
+            <a href="/grupos" class="btn-volver">← Volver a Grupos</a>
+        </div>
+    </div>
+
+    <div class="contenedor-superpuesto">
+        <div class="tarjeta-blanca" style="margin-bottom: 22px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
+                <h2 style="margin: 0;">Horario Semanal del Grupo {{ grupo }}</h2>
+                <span class="pill-tag pill-morado">{{ config_grupo.bloques | length }} clases asignadas</span>
+            </div>
+
+            {% set dias_semana = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'] %}
+            {% if config_grupo.turno == 'Matutino' %}
+                {% set horas_grid = [
+                    ('07:00', '07:50'), ('07:50', '08:40'), ('08:40', '09:30'),
+                    ('09:30', '10:00'),
+                    ('10:00', '10:50'), ('10:50', '11:40'), ('11:40', '12:30'), ('12:30', '13:20')
+                ] %}
+                {% set hora_receso = '09:30' %}
+            {% else %}
+                {% set horas_grid = [
+                    ('11:30', '12:20'), ('12:20', '13:10'), ('13:10', '14:00'),
+                    ('14:00', '14:50'), ('14:50', '15:40'),
+                    ('15:40', '16:00'),
+                    ('16:00', '16:50'), ('16:50', '17:40'), ('17:40', '18:30')
+                ] %}
+                {% set hora_receso = '15:40' %}
+            {% endif %}
+
+            {% set ns = namespace(materias=[]) %}
+            {% for b in config_grupo.bloques %}
+                {% if b.materia not in ns.materias %}
+                    {% set ns.materias = ns.materias + [b.materia] %}
+                {% endif %}
+            {% endfor %}
+
+            <div style="overflow-x: auto;">
+                <table class="tabla-horario-publico">
+                    <thead>
+                        <tr>
+                            <th style="width: 135px;">Hora</th>
+                            {% for d in dias_semana %}
+                                <th>{{ d }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for hi, hf in horas_grid %}
+                            {% if hi == hora_receso %}
+                                <tr class="fila-receso-pub">
+                                    <td class="celda-hora-pub">{{ hi }} – {{ hf }}</td>
+                                    <td colspan="5">☕ RECESO ({{ hi }} – {{ hf }} hrs)</td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td class="celda-hora-pub">{{ hi }} – {{ hf }}</td>
+                                    {% for d in dias_semana %}
+                                        <td>
+                                            {% set celda = namespace(mat='') %}
+                                            {% for b in config_grupo.bloques %}
+                                                {% if b.dia == d and b.hora_inicio == hi %}
+                                                    {% set celda.mat = b.materia %}
+                                                {% endif %}
+                                            {% endfor %}
+
+                                            {% if celda.mat %}
+                                                {% set idx_color = (ns.materias.index(celda.mat)) % 5 %}
+                                                <div class="materia-celda-pub color-mat-{{ idx_color }}">
+                                                    {{ celda.mat }}
+                                                </div>
+                                            {% else %}
+                                                <span class="celda-libre-pub">—</span>
+                                            {% endif %}
+                                        </td>
+                                    {% endfor %}
+                                </tr>
+                            {% endif %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tarjeta-blanca">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+                <h2 style="margin: 0;">Lista de Estudiantes ({{ alumnos | length }})</h2>
+                <span class="pill-tag pill-morado">Historial Acumulado</span>
+            </div>
+
+            <table class="tabla-publica">
+                <thead>
+                    <tr>
+                        <th>N° Lista</th>
+                        <th>Nombre del Estudiante</th>
+                        <th style="text-align: center;">Asistencias</th>
+                        <th style="text-align: center;">Retardos</th>
+                        <th style="text-align: center;">Faltas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for al in alumnos %}
+                    {% set stats = resumen_alumnos.get(al.id, {'asistencias': 0, 'retardos': 0, 'faltas': 0}) if resumen_alumnos is defined else {'asistencias': 0, 'retardos': 0, 'faltas': 0} %}
+                    <tr>
+                        <td><strong>{{ al.numero_lista }}</strong></td>
+                        <td>{{ al.nombre }}</td>
+                        <td style="text-align: center;"><span class="badge-stat stat-ok">{{ stats.asistencias }}</span></td>
+                        <td style="text-align: center;"><span class="badge-stat stat-ret">{{ stats.retardos }}</span></td>
+                        <td style="text-align: center;"><span class="badge-stat stat-falta">{{ stats.faltas }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" style="text-align: center; color: #64748b;">No hay alumnos registrados en este grupo.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

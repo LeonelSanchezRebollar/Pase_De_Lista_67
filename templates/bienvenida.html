@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Control de Asistencia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/botones.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vistas_publicas.css') }}">
+</head>
+<body>
+    <div class="hero-degradado">
+        <h1>Sistema de Control de Asistencia</h1>
+        <p>Selecciona cómo deseas ingresar al sistema</p>
+    </div>
+
+    <div class="contenedor-superpuesto">
+        <div class="grid-cards-modernas">
+            <div class="card-moderna">
+                <span class="pill-tag pill-morado">ACCESO RÁPIDO</span>
+                <h3>Pasar Lista de Forma Automática</h3>
+                <p>Ingresa únicamente tu PIN personal para registrar tu asistencia con fecha y hora al instante.</p>
+                <a href="/pase-automatico" class="btn-ancho-full btn-grad-rosa">Ingresar PIN</a>
+            </div>
+
+            <div class="card-moderna">
+                <span class="pill-tag pill-azul">EXPLORADOR</span>
+                <h3>Consultar Grupos</h3>
+                <p>Explora los semestres, revisa los grupos, su horario completo y consulta el historial.</p>
+                <a href="/grupos" class="btn-ancho-full btn-grad-azul">Ver Grupos</a>
+            </div>
+
+            <div class="card-moderna">
+                <span class="pill-tag pill-rosa">ADMINISTRACIÓN</span>
+                <h3>Administrador</h3>
+                <p>Inicia sesión para registrar nuevos alumnos, configurar horarios y ver estadísticas.</p>
+                <a href="/login" class="btn-ancho-full btn-grad-indigo">Iniciar Sesión</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

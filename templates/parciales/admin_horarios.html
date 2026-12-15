@@ -1,0 +1,89 @@
+{% set cfg = horarios[grupo_sel] %}
+{% set jor = cfg.get('jornada', {'entrada': '07:00', 'salida': '13:00', 'duracion': 50, 'receso_ini': '09:30', 'receso_dur': 30}) %}
+{% set materias = cfg.get('materias_banco', []) %}
+
+<form method="POST" action="/admin/horarios" class="panel-blanco">
+    <input type="hidden" name="grupo_cfg" value="{{ grupo_sel }}">
+    <input type="hidden" id="materiasTextoOculto" name="materias_texto" value="{{ materias | join(',') }}">
+
+    <div class="encabezado-seccion">
+        <div>
+            <h2>2. Horario Semestral — Grupo {{ grupo_sel }} ({{ semestre_sel }}° Semestre)</h2>
+            <p>Agrega las materias en burbujas, configura la jornada y selecciona cada clase en la tabla.</p>
+        </div>
+        <button type="submit" class="boton-primario">Guardar Horario Completo</button>
+    </div>
+
+    <div class="formulario-inline" style="background: #f8fafc; padding: 14px; border-radius: 14px; border: 1px solid #e0e7ff; margin-bottom: 14px;">
+        <div class="campo-inline">
+            <label>Turno</label>
+            <select name="turno">
+                <option value="Matutino" {% if cfg.turno == 'Matutino' %}selected{% endif %}>Matutino</option>
+                <option value="Vespertino" {% if cfg.turno == 'Vespertino' %}selected{% endif %}>Vespertino</option>
+            </select>
+        </div>
+        <div class="campo-inline">
+            <label>Entrada</label>
+            <input type="hidden" id="cfgEntrada" name="entrada" value="{{ jor.entrada }}">
+            <button type="button" class="selector-trigger-box" onclick="abrirRelojAlarma('entrada')"><span id="txt_cfgEntrada">{{ jor.entrada }}</span></button>
+        </div>
+        <div class="campo-inline">
+            <label>Salida</label>
+            <input type="hidden" id="cfgSalida" name="salida" value="{{ jor.salida }}">
+            <button type="button" class="selector-trigger-box" onclick="abrirRelojAlarma('salida')"><span id="txt_cfgSalida">{{ jor.salida }}</span></button>
+        </div>
+        <div class="campo-inline">
+            <label>Clase (min)</label>
+            <input type="number" name="duracion" value="{{ jor.duracion }}" min="20" max="180" step="5" style="width: 80px;">
+        </div>
+        <div class="campo-inline">
+            <label>Hora Receso</label>
+            <input type="hidden" id="cfgRecesoIni" name="receso_ini" value="{{ jor.receso_ini }}">
+            <button type="button" class="selector-trigger-box" onclick="abrirRelojAlarma('receso')"><span id="txt_cfgRecesoIni">{{ jor.receso_ini }}</span></button>
+        </div>
+        <div class="campo-inline">
+            <label>Receso (min)</label>
+            <input type="number" name="receso_dur" value="{{ jor.receso_dur }}" min="0" max="90" step="5" style="width: 80px;">
+        </div>
+        <button type="submit" class="btn-secundario">Actualizar Horas</button>
+    </div>
+
+    <div class="panel-materias-burbujas">
+        <div class="fila-agregar-burbuja">
+            <input type="text" id="inputBurbujaMateria" placeholder="Escribe una materia y presiona Enter..." onkeydown="if(event.key==='Enter'){event.preventDefault();agregarBurbuja();}">
+            <button type="button" class="boton-primario" onclick="agregarBurbuja()">+ Agregar Materia</button>
+        </div>
+        <div class="lista-burbujas" id="contenedorBurbujas"></div>
+    </div>
+
+    <div class="tabla-responsive">
+        <table class="tabla-horario-drag">
+            <thead>
+                <tr>
+                    <th style="width: 120px;">Hora</th>
+                    {% for dia in dias_semana %}<th>{{ dia }}</th>{% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for mod in modulos %}
+                {% if mod.tipo == 'receso' %}
+                <tr class="fila-receso"><td colspan="6">RECESO ({{ mod.ini }} – {{ mod.fin }} hrs)</td></tr>
+                {% else %}
+                <tr>
+                    <td class="celda-hora-modulo">{{ mod.ini }} – {{ mod.fin }}</td>
+                    {% for dia in dias_semana %}
+                    {% set actual = (cfg.bloques | selectattr('dia', 'equalto', dia) | selectattr('hora_inicio', 'equalto', mod.ini) | map(attribute='materia') | first) or '' %}
+                    <td>
+                        <select name="celda_{{ dia }}_{{ mod.ini }}" class="select-celda-horario {% if actual %}con-materia{% endif %}" onchange="this.classList.toggle('con-materia', this.value !== '')">
+                            <option value="">+ Asignar</option>
+                            {% for m in materias %}<option value="{{ m }}" {% if actual == m %}selected{% endif %}>{{ m }}</option>{% endfor %}
+                        </select>
+                    </td>
+                    {% endfor %}
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</form>

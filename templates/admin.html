@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administrador</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_forms.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_tablas.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_modales.css') }}">
+</head>
+<body class="fondo-admin">
+    <nav class="barra-admin">
+        <div class="admin-marca">PANEL DE ADMINISTRADOR</div>
+        <div class="admin-enlaces">
+            <a href="/admin" class="nav-activo">Inicio</a>
+            <a href="/admin/horarios">Horarios Semestrales</a>
+            <a href="/admin/consultas">Consultar Grupos</a>
+            <a href="/logout" class="btn-salir">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <div class="contenedor-admin">
+        {% if mensaje %}<div class="alerta-exito">{{ mensaje }}</div>{% endif %}
+        {% if error %}<div class="alerta-error">{{ error }}</div>{% endif %}
+
+        <div class="panel-blanco" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; border-left: 6px solid #6366f1;">
+            <div>
+                <h2>Horario Semestral por Grupo</h2>
+                <p class="descripcion-seccion" style="margin-bottom: 0;">Configura las materias, días y horas que cada grupo usará durante todo el semestre.</p>
+            </div>
+            <a href="/admin/horarios" class="boton-primario" style="text-decoration: none;">Asignar Horario Completo a un Grupo</a>
+        </div>
+
+        <div class="grid-metricas">
+            <div class="card-metrica borde-azul"><span class="metrica-titulo">Total Alumnos</span><span class="metrica-valor">{{ stats.total_alumnos }}</span></div>
+            <div class="card-metrica borde-verde"><span class="metrica-titulo">Presentes (Lun–Vie)</span><span class="metrica-valor texto-verde">{{ stats.total_presentes }}</span></div>
+            <div class="card-metrica borde-amarillo"><span class="metrica-titulo">Retardos (Lun–Vie)</span><span class="metrica-valor texto-amarillo">{{ stats.total_retardos }}</span></div>
+            <div class="card-metrica borde-rojo"><span class="metrica-titulo">Ausentes (Lun–Vie)</span><span class="metrica-valor texto-rojo">{{ stats.total_ausentes }}</span></div>
+        </div>
+
+        <div class="panel-blanco">
+            <h2>Asistencia Semanal (Lunes a Viernes)</h2>
+            <div class="contenedor-grafica">
+                <canvas id="graficaSemanal" data-etiquetas='{{ stats.etiquetas | tojson }}' data-presentes='{{ stats.presentes_dia | tojson }}' data-retardos='{{ stats.retardos_dia | tojson }}' data-ausentes='{{ stats.ausentes_dia | tojson }}'></canvas>
+            </div>
+        </div>
+
+        {% include 'parciales/admin_alumnos.html' %}
+    </div>
+
+    {% include 'parciales/admin_modales.html' %}
+    <script src="{{ url_for('static', filename='js/admin_semestres.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/admin_grafica.js') }}"></script>
+</body>
+</html>

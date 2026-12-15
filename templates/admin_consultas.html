@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Consultar Grupos y Listas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_forms.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_tablas.css') }}">
+</head>
+<body class="fondo-admin">
+    <nav class="barra-admin">
+        <div class="admin-marca">PANEL DE ADMINISTRADOR</div>
+        <div class="admin-enlaces">
+            <a href="/admin">Inicio y Estadísticas</a>
+            <a href="/admin/consultas" class="nav-activo">Consultar Grupos y Listas</a>
+            <a href="/logout" class="btn-salir">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <div class="contenedor-admin">
+        <div class="panel-blanco">
+            <h2>Consultar Grupos, Materias y Listas de Asistencia</h2>
+            <p class="descripcion-seccion">Filtra por grupo, materia y fecha para revisar, justificar o cerrar la asistencia de cada clase.</p>
+
+            <form method="GET" action="/admin/consultas" class="formulario-inline">
+                <div class="campo-inline">
+                    <label for="grupo">Filtrar por Grupo</label>
+                    <select id="grupo" name="grupo" onchange="this.form.submit()">
+                        <option value="">Todos los grupos</option>
+                        {% for semestre, grupos in grupos_por_semestre.items() %}
+                            <optgroup label="{{ semestre }}° Semestre">
+                                {% for g in grupos %}
+                                    <option value="{{ g }}" {% if grupo_sel == g %}selected{% endif %}>Grupo {{ g }}</option>
+                                {% endfor %}
+                            </optgroup>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="campo-inline">
+                    <label for="materia">Materia / Clase</label>
+                    <select id="materia" name="materia">
+                        <option value="">Todas las materias</option>
+                        {% for m in materias_disponibles %}
+                            <option value="{{ m }}" {% if materia_sel == m %}selected{% endif %}>{{ m }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="campo-inline">
+                    <label for="fecha">Fecha</label>
+                    <input type="date" id="fecha" name="fecha" value="{{ fecha_sel }}">
+                </div>
+
+                <button type="submit" class="boton-primario">Consultar Lista</button>
+                <a href="/admin/consultas" class="btn-secundario">Limpiar Filtros</a>
+            </form>
+
+            <form method="POST" action="/admin/cerrar-clase"
+                  style="margin-top: 14px; display: flex; justify-content: flex-end; align-items: center; gap: 12px;"
+                  data-msg="¿Marcar como AUSENTE a los alumnos sin registro en {{ materia_sel or 'esta clase' }}?"
+                  onsubmit="return confirm(this.dataset.msg);">
+                <input type="hidden" name="grupo" value="{{ grupo_sel }}">
+                <input type="hidden" name="materia" value="{{ materia_sel }}">
+                <input type="hidden" name="fecha" value="{{ fecha_sel }}">
+                {% if not materia_sel %}
+                    <span style="font-size: 13px; color: #64748b;">Selecciona una materia arriba para cerrar una clase específica.</span>
+                {% endif %}
+                <button type="submit" class="boton-primario" style="background: linear-gradient(135deg, #e11d48 0%, #9333ea 100%);">
+                    Cerrar Clase{% if materia_sel %}: {{ materia_sel }}{% endif %}
+                </button>
+            </form>
+
+            <div class="tabla-responsiva" style="margin-top: 22px;">
+                <table class="tabla-admin">
+                    <thead>
+                        <tr>
+                            <th>Semestre</th><th>Grupo</th><th>Materia</th><th>Turno</th>
+                            <th>N° Lista</th><th>Alumno</th><th>PIN</th><th>Hora Registro</th><th>Estado</th><th>Modificar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in detalle %}
+                        <tr>
+                            <td>{{ item.semestre }}°</td>
+                            <td><strong>{{ item.grupo }}</strong></td>
+                            <td>{{ item.materia }}</td>
+                            <td>{{ item.turno }}</td>
+                            <td>{{ item.numero_lista }}</td>
+                            <td>{{ item.nombre }}</td>
+                            <td><span class="badge-pin">{{ item.pin }}</span></td>
+                            <td>{{ item.hora }}</td>
+                            <td>
+                                {% if item.estado == 'Presente' %}<span class="badge-estado estado-presente">Presente</span>
+                                {% elif item.estado == 'Retardo' %}<span class="badge-estado estado-retardo">Retardo</span>
+                                {% elif item.estado == 'Ausente' %}<span class="badge-estado estado-ausente">Ausente</span>
+                                {% elif item.estado == 'Justificado' %}<span class="badge-estado" style="background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd;">Justificado</span>
+                                {% else %}<span class="badge-estado estado-sin">Sin registro</span>{% endif %}
+                            </td>
+                            <td>
+                                <form method="POST" action="/admin/cambiar-estado" style="display: flex; gap: 6px; align-items: center;">
+                                    <input type="hidden" name="estudiante_id" value="{{ item.id }}">
+                                    <input type="hidden" name="grupo" value="{{ grupo_sel }}">
+                                    <input type="hidden" name="materia" value="{{ materia_sel }}">
+                                    <input type="hidden" name="fecha" value="{{ fecha_sel }}">
+                                    <select name="nuevo_estado" onchange="this.form.submit()" style="padding: 6px 10px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13px; font-weight: 700; color: #1e1b4b; background: #f8fafc; cursor: pointer;">
+                                        <option value="" disabled {% if item.estado == 'Sin registro' %}selected{% endif %}>Cambiar a...</option>
+                                        <option value="Presente" {% if item.estado == 'Presente' %}selected{% endif %}>Presente</option>
+                                        <option value="Retardo" {% if item.estado == 'Retardo' %}selected{% endif %}>Retardo</option>
+                                        <option value="Justificado" {% if item.estado == 'Justificado' %}selected{% endif %}>Justificado</option>
+                                        <option value="Ausente" {% if item.estado == 'Ausente' %}selected{% endif %}>Ausente</option>
+                                    </select>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="10" style="text-align: center; color: #64748b; padding: 24px;">No hay alumnos registrados para este filtro.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

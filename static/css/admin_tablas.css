@@ -1,0 +1,58 @@
+.grid-metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.card-metrica {
+    background: #ffffff; padding: 22px; border-radius: 20px;
+    box-shadow: 0 10px 25px -8px rgba(79, 70, 229, 0.12);
+    border-left: 6px solid #6366f1;
+    display: flex; flex-direction: column; gap: 6px;
+}
+.borde-azul { border-left-color: #6366f1; }
+.borde-verde { border-left-color: #10b981; }
+.borde-amarillo { border-left-color: #f59e0b; }
+.borde-rojo { border-left-color: #f43f5e; }
+
+.metrica-titulo { font-size: 13px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+.metrica-valor { font-size: 32px; font-weight: 800; color: #1e1b4b; }
+.texto-verde { color: #059669; }
+.texto-amarillo { color: #d97706; }
+.texto-rojo { color: #e11d48; }
+
+.contenedor-grafica { position: relative; height: 290px; width: 100%; }
+.tabla-responsive { overflow-x: auto; }
+.tabla-admin { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabla-admin th {
+    background: #f8fafc; color: #475569; font-weight: 800; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.4px; text-align: left;
+    padding: 13px 14px; border-bottom: 2px solid #e2e8f0;
+}
+.tabla-admin td { padding: 13px 14px; border-bottom: 1px solid #f1f5f9; color: #1e1b4b; }
+.tabla-admin tr:hover td { background: #fafaff; }
+
+.badge-turno-mat { background: #ecfeff; color: #0891b2; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.badge-turno-ves { background: #fdf2f8; color: #db2777; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+
+.badge-pin {
+    display: inline-block; background: #eef2ff; color: #4f46e5;
+    border: 1px dashed #818cf8; padding: 5px 12px; border-radius: 10px;
+    font-weight: 800; letter-spacing: 1.5px; cursor: pointer;
+}
+
+.celda-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.boton-info-pequeno {
+    background: #eef2ff; color: #4f46e5; border: none; padding: 7px 12px;
+    border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.boton-peligro-pequeno {
+    background: #fff1f2; color: #e11d48; border: none; padding: 7px 12px;
+    border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+
+.badge-estado { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; display: inline-block; }
+.estado-presente { background: #dcfce7; color: #15803d; }
+.estado-retardo { background: #fef3c7; color: #b45309; }
+.estado-ausente { background: #ffe4e6; color: #be123c; }
+.estado-sin { background: #f1f5f9; color: #64748b; }

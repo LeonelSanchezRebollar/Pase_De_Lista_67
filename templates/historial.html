@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Historial de Asistencias</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/botones.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vistas_publicas.css') }}">
+</head>
+<body>
+    <div class="hero-degradado">
+        <h1>Historial de Asistencias</h1>
+        <p>Consulta los registros guardados por grupo o fecha.</p>
+        <div style="margin-top: 16px;">
+            <a href="/grupos" class="btn-volver">← Volver a Grupos</a>
+        </div>
+    </div>
+
+    <div class="contenedor-superpuesto">
+        <div class="tarjeta-blanca">
+            <form method="GET" action="/historial" style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
+                <select name="grupo">
+                    <option value="">Todos los grupos</option>
+                    {% for semestre, grupos in grupos_por_semestre.items() %}
+                        <optgroup label="{{ semestre }}° Semestre">
+                            {% for g in grupos %}
+                                <option value="{{ g }}" {% if grupo_filtro == g %}selected{% endif %}>Grupo {{ g }}</option>
+                            {% endfor %}
+                        </optgroup>
+                    {% endfor %}
+                </select>
+                <input type="date" name="fecha" value="{{ fecha_filtro }}">
+                <button type="submit" class="btn-primario">Filtrar</button>
+                <a href="/historial" class="btn-secundario">Limpiar</a>
+            </form>
+
+            <table class="tabla-publica">
+                <thead>
+                    <tr>
+                        <th>Fecha</th><th>Hora</th><th>Grupo</th><th>Materia</th><th>N° Lista</th><th>Alumno</th><th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in registros %}
+                    <tr>
+                        <td>{{ r.fecha }}</td>
+                        <td>{{ r.hora_registro }}</td>
+                        <td><strong>{{ r.grupo }}</strong></td>
+                        <td>{{ r.materia or 'Sin asignar' }}</td>
+                        <td>{{ r.numero_lista }}</td>
+                        <td>{{ r.nombre }}</td>
+                        <td><strong>{{ r.estado }}</strong></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="7" style="text-align: center; color: #64748b;">No hay registros disponibles.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

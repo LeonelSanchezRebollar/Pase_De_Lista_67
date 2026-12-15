@@ -1,0 +1,58 @@
+.panel-materias-burbujas {
+    background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%);
+    border: 1.5px solid #ddd6fe; border-radius: 20px; padding: 18px; margin-bottom: 20px;
+}
+.fila-agregar-burbuja {
+    display: flex; align-items: center; gap: 10px; background: #ffffff;
+    padding: 6px 6px 6px 18px; border-radius: 999px; border: 2px solid #e0e7ff;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.1); margin-bottom: 14px;
+}
+.fila-agregar-burbuja:focus-within {
+    border-color: #6366f1; box-shadow: 0 8px 25px rgba(236, 72, 153, 0.18);
+}
+.fila-agregar-burbuja input {
+    flex: 1; border: none !important; background: transparent !important;
+    font-size: 14px; font-weight: 600; color: #1e1b4b; outline: none; min-width: 150px;
+}
+.lista-burbujas { display: flex; flex-wrap: wrap; gap: 10px; min-height: 38px; align-items: center; }
+.burbuja-materia {
+    display: inline-flex; align-items: center; gap: 8px; color: #ffffff;
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    box-shadow: 0 4px 12px rgba(49, 46, 129, 0.18); transition: transform 0.18s;
+}
+.burbuja-materia:hover { transform: translateY(-2px); }
+.btn-quitar-burbuja {
+    background: rgba(255, 255, 255, 0.28); border: none; color: #ffffff;
+    width: 20px; height: 20px; border-radius: 50%; cursor: pointer; font-weight: 900;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+.tabla-horario-drag {
+    width: 100%; border-collapse: separate; border-spacing: 6px;
+    background: #f8fafc; padding: 10px; border-radius: 20px; border: 1px solid #e0e7ff;
+}
+.tabla-horario-drag thead th {
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #ec4899 100%);
+    color: #ffffff; padding: 12px 8px; border-radius: 12px;
+    font-size: 13px; letter-spacing: 0.4px;
+}
+.celda-hora-modulo {
+    background: #ffffff; border-radius: 12px; font-weight: 800; color: #312e81;
+    font-size: 12px; text-align: center; padding: 10px 6px;
+    border: 1px solid #e0e7ff; white-space: nowrap;
+}
+.fila-receso td {
+    background: linear-gradient(90deg, #ede9fe 0%, #fce7f3 100%);
+    color: #312e81; font-weight: 800; text-align: center; padding: 11px;
+    border-radius: 12px; font-size: 13px; border: 1px solid #ddd6fe;
+}
+.select-celda-horario {
+    appearance: none; -webkit-appearance: none; width: 100%; padding: 10px 12px;
+    border-radius: 12px; border: 1.5px dashed #c7d2fe; background: #ffffff;
+    font-size: 13px; font-weight: 700; color: #64748b; text-align: center;
+    cursor: pointer; transition: all 0.2s;
+}
+.select-celda-horario:hover { border-color: #6366f1; color: #312e81; transform: scale(1.02); }
+.select-celda-horario.con-materia {
+    border-style: solid; border-color: transparent; color: #ffffff;
+    font-weight: 800; box-shadow: 0 4px 12px rgba(49, 46, 129, 0.18);
+}

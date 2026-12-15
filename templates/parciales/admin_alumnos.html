@@ -1,0 +1,60 @@
+<div class="panel-blanco" id="seccion-alta-alumno">
+    <h2>Registrar Nuevo Estudiante (N° de Lista Alfabético y PIN Automático)</h2>
+    <p class="descripcion-seccion">
+        Escribe primero los <strong>apellidos</strong> y luego los nombres. El sistema ordenará alfabéticamente el grupo y asignará el <strong>N° de lista</strong> y el <strong>PIN</strong> automáticamente.
+    </p>
+    <form method="POST" action="/admin" class="formulario-inline">
+        <input type="hidden" name="accion" value="agregar_alumno">
+
+        <div class="campo-inline">
+            <label>Semestre</label>
+            <input type="hidden" id="grupo_alumno" name="grupo" value="" required>
+            <div class="selector-trigger-box" onclick="abrirModalSemestre('alumno')" title="Clic para elegir Semestre y Grupo">
+                <span id="texto_semestre_alumno" style="color: #64748b; font-weight: 500;">Selecciona Semestre</span>
+                <span style="color: #6366f1; font-size: 12px;">▼</span>
+            </div>
+        </div>
+
+        <div class="campo-inline campo-ancho">
+            <label for="nombre">Apellidos y Nombres</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. García López María Fernanda" required>
+        </div>
+
+        <button type="submit" class="boton-primario">Agregar Alumno</button>
+    </form>
+</div>
+
+<div class="panel-blanco">
+    <h2>Estudiantes Registrados y PIN de Acceso ({{ estudiantes|length }})</h2>
+    <div class="tabla-responsive">
+        <table class="tabla-admin">
+            <thead>
+                <tr>
+                    <th>Semestre</th><th>Grupo</th><th>Materias</th><th>Turno</th>
+                    <th>N° Lista</th><th>Nombre del Alumno</th><th>PIN Personal</th><th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for est in estudiantes %}
+                <tr>
+                    <td>{{ est.semestre }}°</td>
+                    <td><strong>{{ est.grupo }}</strong></td>
+                    <td>{{ horarios[est.grupo].bloques | map(attribute='materia') | unique | join(', ') or 'Sin horario' }}</td>
+                    <td>{{ horarios[est.grupo].turno }}</td>
+                    <td><strong>{{ est.numero_lista }}</strong></td>
+                    <td>{{ est.nombre }}</td>
+                    <td><span class="badge-pin" title="Clic para copiar PIN" onclick="copiarPin('{{ est.pin }}', this)">{{ est.pin }}</span></td>
+                    <td class="celda-acciones">
+                        <form method="POST" action="/admin/regenerar-pin/{{ est.id }}">
+                            <button type="submit" class="boton-info-pequeno">Nuevo PIN</button>
+                        </form>
+                        <form method="POST" action="/admin/eliminar/{{ est.id }}" onsubmit="return confirm('¿Eliminar a {{ est.nombre }}?');">
+                            <button type="submit" class="boton-peligro-pequeno">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

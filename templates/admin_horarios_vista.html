@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Asignar Horario Semestral por Grupo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_forms.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_tablas.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_modales.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_drag.css') }}">
+</head>
+<body class="fondo-admin">
+    <nav class="barra-admin">
+        <div class="admin-marca">PANEL DE ADMINISTRADOR</div>
+        <div class="admin-enlaces">
+            <a href="/admin">Inicio</a>
+            <a href="/admin/horarios" class="nav-activo">Horarios Semestrales</a>
+            <a href="/admin/consultas">Consultar Grupos</a>
+            <a href="/logout" class="btn-salir">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <div class="contenedor-admin">
+        {% if mensaje %}<div class="alerta-exito">{{ mensaje }}</div>{% endif %}
+
+        <div class="panel-blanco">
+            <div class="encabezado-seccion">
+                <div>
+                    <h2>1. Selecciona el Semestre y Grupo</h2>
+                    <p>El horario que armes aquí será el que el grupo utilizará durante todo el semestre.</p>
+                </div>
+                <a href="/admin" class="btn-secundario">← Volver al Panel</a>
+            </div>
+
+            {% set sem_activo = (semestre_sel | string) if semestre_sel else '1' %}
+            <div class="tabs-semestres" style="margin-top: 10px;">
+                {% for sem in grupos_por_semestre.keys() %}
+                <button type="button" class="tab-semestre-btn {% if (sem | string) == sem_activo %}activo{% endif %}" onclick="elegirSemestreHorario('{{ sem }}', this)">
+                    {{ sem }}° Semestre
+                </button>
+                {% endfor %}
+            </div>
+
+            {% for sem, grupos in grupos_por_semestre.items() %}
+            <div class="bloque-semestre-panel {% if (sem | string) == sem_activo %}activo{% endif %}" id="panel-semestre-{{ sem }}">
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    {% for g in grupos %}
+                    <a href="/admin/horarios?grupo_cfg={{ g }}" class="{{ 'boton-primario' if g == grupo_sel else 'btn-secundario' }}" style="text-decoration: none;">
+                        Grupo {{ g }} ({{ horarios[g].bloques | length }} clases)
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if grupo_sel %}
+            {% include 'parciales/admin_horarios.html' %}
+        {% endif %}
+    </div>
+
+    {% include 'parciales/admin_modales.html' %}
+    <script>
+        function elegirSemestreHorario(sem, btn) {
+            document.querySelectorAll('.tab-semestre-btn').forEach(b => b.classList.remove('activo'));
+            document.querySelectorAll('.bloque-semestre-panel').forEach(p => p.classList.remove('activo'));
+            btn.classList.add('activo');
+            document.getElementById('panel-semestre-' + sem).classList.add('activo');
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/admin_reloj.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/admin_burbujas.js') }}"></script>
+</body>
+</html>

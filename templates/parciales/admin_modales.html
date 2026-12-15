@@ -1,0 +1,44 @@
+<div class="modal-fondo" id="modalSemestre" data-grupos='{{ grupos_por_semestre | tojson }}' onclick="cerrarModalFondo(event, 'modalSemestre')">
+    <div class="modal-caja" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Seleccionar Semestre y Grupo</h3>
+            <button type="button" class="btn-cerrar-modal" onclick="cerrarModal('modalSemestre')">×</button>
+        </div>
+        <p class="modal-subtitulo">1. Elige el Semestre</p>
+        <div class="grid-opciones-semestre">
+            {% for sem in grupos_por_semestre.keys() %}
+            <button type="button" class="btn-opcion-semestre {% if loop.first %}activo{% endif %}" onclick="seleccionarSemestreModal('{{ sem }}', this)">
+                {{ sem }}° Sem
+            </button>
+            {% endfor %}
+        </div>
+        <p class="modal-subtitulo" id="tituloGruposModal" style="margin-top: 16px;">2. Elige el Grupo (1° Semestre)</p>
+        <div class="grid-opciones-grupo" id="contenedorBotonesGrupos"></div>
+    </div>
+</div>
+
+<div class="modal-fondo" id="modalReloj" onclick="cerrarModalFondo(event, 'modalReloj')">
+    <div class="modal-caja modal-reloj-caja" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 id="relojPasoTexto">Paso 1: Selecciona la Hora</h3>
+            <button type="button" class="btn-cerrar-modal" onclick="cerrarModal('modalReloj')">×</button>
+        </div>
+        <div class="reloj-display-digital">
+            <span id="dispHora" class="reloj-digito activo" onclick="cambiarModoReloj('hora')">07</span>
+            <span class="reloj-dos-puntos">:</span>
+            <span id="dispMinuto" class="reloj-digito" onclick="cambiarModoReloj('minuto')">00</span>
+            <div class="reloj-ampm-col">
+                <button type="button" id="btnAM" class="btn-ampm activo" onclick="seleccionarAMPM('AM')">AM</button>
+                <button type="button" id="btnPM" class="btn-ampm" onclick="seleccionarAMPM('PM')">PM</button>
+            </div>
+        </div>
+        <div class="esfera-reloj" id="esferaReloj">
+            <div class="centro-reloj"></div>
+            <div class="manecilla-reloj" id="manecillaReloj"></div>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;">
+            <button type="button" class="btn-secundario" onclick="cerrarModal('modalReloj')">Cancelar</button>
+            <button type="button" class="boton-primario" onclick="confirmarHoraAlarma()">Aceptar</button>
+        </div>
+    </div>
+</div>

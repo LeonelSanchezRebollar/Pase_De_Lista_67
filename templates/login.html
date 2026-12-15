@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/botones.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vistas_publicas.css') }}">
+</head>
+<body>
+    <div class="hero-degradado">
+        <h1>Panel Administrador</h1>
+        <p>Inicia sesión para gestionar horarios, materias y alumnos.</p>
+    </div>
+
+    <div class="contenedor-superpuesto" style="max-width: 440px;">
+        <div class="card-moderna">
+            <span class="pill-tag pill-rosa">ADMINISTRACIÓN</span>
+            <h3>Iniciar Sesión</h3>
+
+            {% if error %}<div class="alerta-err" style="width: 100%; margin-bottom: 0;">{{ error }}</div>{% endif %}
+
+            <form method="POST" action="/login" style="display: flex; flex-direction: column; gap: 14px; width: 100%;">
+                <input type="text" name="usuario" placeholder="Usuario" required>
+                <input type="password" name="password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-ancho-full btn-grad-indigo">Ingresar</button>
+            </form>
+
+            <a href="/" class="btn-volver" style="margin-top: 6px;">Volver al Inicio</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+{
+    "101": {
+        "turno": "Matutino",
+        "jornada": {
+            "entrada": "17:45",
+            "salida": "13:00",
+            "duracion": 50,
+            "receso_ini": "09:30",
+            "receso_dur": 30
+        },
+        "materias_banco": [
+            "submodulo"
+        ],
+        "bloques": []
+    },
+    "102": {
+        "turno": "Vespertino",
+        "jornada": {
+            "entrada": "17:50",
+            "salida": "13:00",
+            "duracion": 50,
+            "receso_ini": "09:30",
+            "receso_dur": 30
+        },
+        "materias_banco": [
+            "submodulo1"
+        ],
+        "bloques": []
+    },
+    "103": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "104": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "105": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "201": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "202": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "203": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "204": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "205": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "301": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "302": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "303": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "304": {
+        "turno": "Vespertino",
+        "jornada": {
+            "entrada": "20:40",
+            "salida": "23:30",
+            "duracion": 50,
+            "receso_ini": "15:40",
+            "receso_dur": 20
+        },
+        "materias_banco": [
+            "Filosofia",
+            "Ingles",
+            "Lengua y Comunicacion",
+            "Ciencias Experimentales",
+            "Matematicas",
+            "Submodulo 1",
+            "Submodulo 2"
+        ],
+        "bloques": []
+    },
+    "305": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "401": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "402": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "403": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "404": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "405": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "501": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "502": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "503": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "504": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "505": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "601": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "602": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "603": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "604": {
+        "turno": "Matutino",
+        "bloques": []
+    },
+    "605": {
+        "turno": "Matutino",
+        "bloques": []
+    }
+}

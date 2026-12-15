@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Consultar Grupos — Pase de Lista</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/botones.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vistas_publicas.css') }}">
+</head>
+<body>
+    <div class="hero-degradado">
+        <h1>Pase de Lista por Grupo</h1>
+        <p>Selecciona un semestre y entra a tu grupo para ver su horario completo y pasar asistencia.</p>
+        <div style="margin-top: 18px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href="/historial" class="btn-secundario">Ver Historial Global</a>
+            <a href="/" class="btn-volver">Volver al Inicio</a>
+        </div>
+    </div>
+
+    <div class="contenedor-superpuesto">
+        <div class="tabs-sem-publico">
+            {% for semestre in grupos_por_semestre.keys() %}
+            <button type="button" class="tab-sem-pub {% if loop.first %}activo{% endif %}" onclick="filtrarSemestrePublico('{{ semestre }}', this)">
+                {{ semestre }}° Semestre
+            </button>
+            {% endfor %}
+        </div>
+
+        {% for semestre, grupos in grupos_por_semestre.items() %}
+        <div class="panel-sem-pub {% if loop.first %}activo{% endif %}" id="sem-pub-{{ semestre }}">
+            <div class="grid-cards-modernas">
+                {% for g in grupos %}
+                {% set cfg = horarios[g] %}
+                <div class="card-moderna">
+                    <span class="pill-tag {{ 'pill-azul' if cfg.turno == 'Matutino' else 'pill-rosa' }}">{{ cfg.turno }}</span>
+                    <h3>Grupo {{ g }}</h3>
+                    <p>
+                        <strong>{{ cfg.bloques | length }} clases en horario</strong><br>
+                        {{ cfg.bloques | map(attribute='materia') | unique | join(', ') or 'Sin clases asignadas aún' }}
+                    </p>
+                    <a href="/lista/{{ g }}" class="btn-ancho-full btn-grad-azul">Entrar al Grupo {{ g }}</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script>
+        function filtrarSemestrePublico(sem, btn) {
+            document.querySelectorAll('.tab-sem-pub').forEach(b => b.classList.remove('activo'));
+            document.querySelectorAll('.panel-sem-pub').forEach(p => p.classList.remove('activo'));
+            btn.classList.add('activo');
+            document.getElementById('sem-pub-' + sem).classList.add('activo');
+        }
+    </script>
+</body>
+</html>
